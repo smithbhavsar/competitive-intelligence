@@ -8,9 +8,9 @@ Compare a product with two competitors, check the sources and send the report fr
 
 Can customer B send customer A’s report? Follow both reports from Gmail sign-in through research and delivery, then watch the API block a cross-account request.
 
-https://github.com/user-attachments/assets/1fe12064-4605-4d6f-bfa5-30af3abe3611
+**56 seconds** · English captions · Unmute the player to hear the narration.
 
-[Open the video directly](https://github.com/user-attachments/assets/1fe12064-4605-4d6f-bfa5-30af3abe3611) · 56 seconds · English captions
+https://github.com/user-attachments/assets/1fe12064-4605-4d6f-bfa5-30af3abe3611
 
 ## How the workflow keeps customers separate
 
