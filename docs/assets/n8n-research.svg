@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 182" width="1080" height="182" role="img" aria-labelledby="title desc">
+<title id="title">Shared n8n research workflow</title>
+<desc id="desc">Receive research job → Claim run and check access → Split approved pages → Fetch public pages → Check HTTP responses → Extract visible text → Select evidence by source → Save research to FastAPI</desc>
+<defs>
+  <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#cdd9e4"/></pattern>
+</defs>
+<rect width="1080" height="182" rx="14" fill="#f4f8fb"/>
+<rect width="1080" height="182" rx="14" fill="url(#grid)"/>
+<g font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#173450">
+  <g transform="translate(78 62)">
+    <title>Receive research job</title>
+    <path d="M36 0h57" stroke="#718da7" stroke-width="2.2"/><path d="m87 -5 9 5-9 5Z" fill="#718da7"/>
+    <rect x="-36" y="-36" width="72" height="72" rx="22" fill="white" stroke="#aec2d3" stroke-width="2"/>
+    <g fill="none" stroke="#bf4456" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-12" r="6"/><circle cx="-12" cy="10" r="6"/><circle cx="12" cy="10" r="6"/><path d="m-3 -7 -6 11M-6 10H6M3 -7 9 4"/></g>
+    <text y="65">Receive</text><text y="87">webhook</text>
+  </g>
+  <g transform="translate(210 62)">
+    <title>Claim run and check access</title>
+    <path d="M36 0h57" stroke="#718da7" stroke-width="2.2"/><path d="m87 -5 9 5-9 5Z" fill="#718da7"/>
+    <rect x="-36" y="-36" width="72" height="72" rx="12" fill="white" stroke="#aec2d3" stroke-width="2"/>
+    <g fill="none" stroke="#215cae" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17 14-11v10q0 12-14 19Q-14 11-14-1v-10Z"/><path d="m-7 0 5 5L8-5"/></g>
+    <text y="65">Claim</text><text y="87">run</text>
+  </g>
+  <g transform="translate(342 62)">
+    <title>Split approved pages</title>
+    <path d="M36 0h57" stroke="#718da7" stroke-width="2.2"/><path d="m87 -5 9 5-9 5Z" fill="#718da7"/>
+    <rect x="-36" y="-36" width="72" height="72" rx="12" fill="white" stroke="#aec2d3" stroke-width="2"/>
+    <g fill="none" stroke="#00786d" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-17 0h12C4 0-3-12 7-12h10M-17 0h12C4 0-3 12 7 12h10M12-17l5 5-5 5M12 7l5 5-5 5"/></g>
+    <text y="65">Split</text><text y="87">pages</text>
+  </g>
+  <g transform="translate(474 62)">
+    <title>Fetch public pages</title>
+    <path d="M36 0h57" stroke="#718da7" stroke-width="2.2"/><path d="m87 -5 9 5-9 5Z" fill="#718da7"/>
+    <rect x="-36" y="-36" width="72" height="72" rx="12" fill="white" stroke="#aec2d3" stroke-width="2"/>
+    <g fill="none" stroke="#215cae" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><circle r="17"/><ellipse rx="7" ry="17"/><path d="M-17 0h34M-14-9h28M-14 9h28"/></g>
+    <text y="65">Fetch</text><text y="87">HTML</text>
+  </g>
+  <g transform="translate(606 62)">
+    <title>Check HTTP responses</title>
+    <path d="M36 0h57" stroke="#718da7" stroke-width="2.2"/><path d="m87 -5 9 5-9 5Z" fill="#718da7"/>
+    <rect x="-36" y="-36" width="72" height="72" rx="12" fill="white" stroke="#aec2d3" stroke-width="2"/>
+    <g fill="none" stroke="#a3540d" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-7-15h-5a3 3 0 0 0-3 3v8l-4 4 4 4v8a3 3 0 0 0 3 3h5M7-15h5a3 3 0 0 1 3 3v8l4 4-4 4v8a3 3 0 0 1-3 3H7M-6 0l4 4L6-4"/></g>
+    <text y="65">Check</text><text y="87">responses</text>
+  </g>
+  <g transform="translate(738 62)">
+    <title>Extract visible text</title>
+    <path d="M36 0h57" stroke="#718da7" stroke-width="2.2"/><path d="m87 -5 9 5-9 5Z" fill="#718da7"/>
+    <rect x="-36" y="-36" width="72" height="72" rx="12" fill="white" stroke="#aec2d3" stroke-width="2"/>
+    <g fill="none" stroke="#a3540d" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="m-10-9-10 9 10 9M10-9l10 9-10 9M4-16-4 16"/></g>
+    <text y="65">Extract</text><text y="87">text</text>
+  </g>
+  <g transform="translate(870 62)">
+    <title>Select evidence by source</title>
+    <path d="M36 0h57" stroke="#718da7" stroke-width="2.2"/><path d="m87 -5 9 5-9 5Z" fill="#718da7"/>
+    <rect x="-36" y="-36" width="72" height="72" rx="12" fill="white" stroke="#aec2d3" stroke-width="2"/>
+    <g fill="none" stroke="#a3540d" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-17-14h34L5 1v11l-10 5V1Z"/></g>
+    <text y="65">Select</text><text y="87">evidence</text>
+  </g>
+  <g transform="translate(1002 62)">
+    <title>Save research to FastAPI</title>
+    <rect x="-36" y="-36" width="72" height="72" rx="12" fill="white" stroke="#aec2d3" stroke-width="2"/>
+    <g fill="none" stroke="#215cae" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-15 15v-10q0-11 11-11h20M6-16l10 10L6 4"/><path d="M-5 15H16"/></g>
+    <text y="65">Return to</text><text y="87">FastAPI</text>
+  </g>
+</g>
+</svg>

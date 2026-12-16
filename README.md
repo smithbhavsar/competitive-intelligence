@@ -1,15 +1,88 @@
 # Competitive intelligence
 
-One FastAPI service and one reusable n8n research workflow compare a customer's product with two competitors. Gemini produces a structured analysis. The customer reviews the report and can request delivery from their own connected Gmail account to a separate recipient.
+Compare a product with two competitors, check the sources and send the report from the customer's own Gmail account. Two customers share one FastAPI service and one n8n workflow. Each can open and send only their own reports.
 
-**Start here** · [Implementation note](docs/implementation.md) · [Demo and test evidence](docs/walkthrough.md) · [Research workflow](n8n/research.json) · [Configuration reference](.env.example)
+[Sample reports](#sample-reports) · [Local test results](#local-test-results) · [Quick start](#run-without-external-accounts) · [Live setup](#live-setup) · [Implementation note](docs/implementation.md)
 
-| Customer | Request | Competitors | Reviewed output |
-|---|---|---|---|
-| A · Plausible | [Web analytics](examples/analytics.json) | Simple Analytics, Fathom Analytics | [HTML](examples/reports/analytics.html) · [JSON](examples/reports/analytics.json) |
-| B · UptimeRobot | [Uptime monitoring](examples/uptime.json) | Better Stack, StatusCake | [HTML](examples/reports/uptime.html) · [JSON](examples/reports/uptime.json) |
+![Plausible and UptimeRobot share FastAPI, n8n and Gemini. After review, each report goes through its owner's Gmail account to the saved recipient.](docs/assets/customer-flow.svg)
 
-Open the HTML files locally after cloning. Each is self-contained. The [redacted delivery record](examples/delivery-evidence.json) covers these reviewed examples. Fresh runs create AI drafts from current evidence. Wording and available sources can change.
+## Sample reports
+
+Select either preview to open the full three-page PDF on GitHub. Each report includes a comparison table, buyer profiles, competitive risks, three prioritised experiments and links to the original vendor pages.
+
+| A · Plausible | B · UptimeRobot |
+| --- | --- |
+| [![Plausible executive summary. Open the full web analytics report.](docs/assets/analytics.png)](examples/reports/analytics.pdf) | [![UptimeRobot executive summary. Open the full monitoring report.](docs/assets/uptime.png)](examples/reports/uptime.pdf) |
+| **Competitors** · Simple Analytics and Fathom Analytics | **Competitors** · Better Stack and StatusCake |
+| **First experiment** · Show GA4 users how to investigate a traffic discrepancy. Measure trial signups per visitor. | **First experiment** · Show free users an alert with response-time context. Measure visits to the upgrade page per exposed user. |
+| [Full PDF](examples/reports/analytics.pdf) · [HTML](examples/reports/analytics.html) · [JSON](examples/reports/analytics.json) · [Request](examples/analytics.json) | [Full PDF](examples/reports/uptime.pdf) · [HTML](examples/reports/uptime.html) · [JSON](examples/reports/uptime.json) · [Request](examples/uptime.json) |
+
+These are reviewed examples. The API generates HTML and JSON. The PDFs are print copies of the saved HTML. Fresh runs produce AI drafts for review.
+
+## Inside the n8n workflow
+
+![Eight research nodes in order, from webhook and run claim through page retrieval, response checks, text extraction, evidence selection and the callback to FastAPI.](docs/assets/n8n-research.svg)
+
+FastAPI sends an opaque run ID to the [eight-node research workflow](n8n/research.json). n8n claims the job, fetches approved public pages and returns evidence with source URLs. The recipient and Gmail credentials stay in FastAPI.
+
+Gemini compares numbered excerpts. FastAPI checks the citations, withholds unsupported passages and saves the report under its owner. The owner reviews the report and requests delivery. [See the full request sequence](docs/implementation.md#request-and-workflow).
+
+## Local test results
+
+**46 automated tests passed** in a clean checkout. Two live runs also exercised the local services with real vendor pages, Gemini and two connected Gmail accounts.
+
+### Live research and delivery
+
+On 16 December 2026, both customers submitted fresh requests at 17:29:32 IST. The chart stops when synthesis completed. Report review and email delivery happened later.
+
+![Plausible took 7 seconds for dispatch and research plus 10 seconds for synthesis. UptimeRobot took 10 seconds for each stage.](docs/assets/live-runs.svg)
+
+| Observed in the concurrent run | A · Plausible | B · UptimeRobot |
+| --- | ---: | ---: |
+| Vendor pages collected | 5 of 5 | 6 of 6 |
+| Referenced excerpts | 44 | 46 |
+| Gemini requests | 1 | 1 |
+| Time to complete analysis | 17 s | 20 s |
+| Other customer's read requests denied | 7 of 7 | 7 of 7 |
+| Gmail acceptance (IST) | 17:32:11 | 17:32:13 |
+
+**Which account sent each report?** In the earlier run with the reviewed examples above, Gmail accepted one message from each connected sender. Both customers selected the same authorised test inbox, separate from either sender. The addresses below are aliases.
+
+| Reviewed report | From | To | Gmail response (IST) |
+| --- | --- | --- | --- |
+| Plausible | `sender-a@example.test` | `reviewer@example.test` | Accepted at 17:25:57 |
+| UptimeRobot | `sender-b@example.test` | `reviewer@example.test` | Accepted at 17:25:58 |
+
+The [redacted delivery record](examples/delivery-evidence.json) ties each HTML report to a distinct Gmail message ID using hashes. Inbox placement was not verified. [View the run notes](docs/walkthrough.md) or [repeat the live check without sending email](#automated-live-check).
+
+### What happens when Gmail access is revoked?
+
+The offline walkthrough simulates revoked consent. The report stays readable, the email attempt has no message ID, and the API returns separate statuses.
+
+```json
+{
+  "status": "completed",
+  "email_status": "failed",
+  "email_error": "Reconnect the same Gmail account and check its send permission."
+}
+```
+
+<details>
+<summary>See the local test output for access denial, recovery and duplicate prevention</summary>
+
+```text
+Offline simulation with isolated SQLite and a fake Google provider
+Customer B -> A's report and send request: 404, 404
+Analysis completed | Email failed | Report still readable | Reconnect the same Gmail account and check its send permission.
+Customer A | Plausible competitive analysis · 01 Jan 2026 | simulated sender A | accepted
+Customer A -> B's report and send request: 404, 404
+Customer B | UptimeRobot competitive analysis · 01 Jan 2026 | simulated sender B | accepted
+Two distinct simulated senders, two accepted messages, no duplicates
+```
+
+[Delivery tests](tests/test_delivery.py) · [Research tests](tests/test_research.py) · [Gemini and report tests](tests/test_gemini.py) · [OAuth tests](tests/test_connections.py) · [Example checks](tests/test_examples.py)
+
+</details>
 
 ## Run without external accounts
 
@@ -37,7 +110,7 @@ The demo runs on macOS or a Unix-like host with a POSIX shell, Node.js and npm f
 
 ### 2. Initialise the database
 
-Run from the repository root. Replace the client file path with your local download. Use the same absolute data directory in every terminal. The example environment file documents names only and is never loaded automatically.
+Run from the repository root. Replace the client file path with your local download. Use the same absolute data directory in every terminal. The [example environment file](.env.example) documents names only and is never loaded automatically.
 
 ```sh
 export INTEL_DATA_DIR="$PWD/../intel-private"

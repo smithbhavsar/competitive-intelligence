@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 250" width="1080" height="250" role="img" aria-labelledby="title desc">
+  <title id="title">Seconds from API submission through completion of Gemini synthesis</title>
+  <desc id="desc">Plausible took 7 seconds for dispatch and research plus 10 for synthesis, 17 seconds total. UptimeRobot took 10 seconds for each stage, 20 seconds total. Review and email delivery are excluded.</desc>
+  <defs>
+    <clipPath id="row-a"><rect x="204" y="80" width="646" height="46" rx="7"/></clipPath>
+    <clipPath id="row-b"><rect x="204" y="147" width="760" height="46" rx="7"/></clipPath>
+  </defs>
+  <rect width="1080" height="250" rx="14" fill="#f4f8fb"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#15324d">
+    <text x="30" y="43" font-weight="bold" font-size="22">Time to complete each analysis</text>
+    <g font-size="18">
+      <rect x="549" y="28" width="16" height="16" rx="3" fill="#006c5f"/><text x="575" y="43">Dispatch and research</text>
+      <rect x="809" y="28" width="16" height="16" rx="3" fill="#3059aa"/><text x="835" y="43">Gemini synthesis</text>
+    </g>
+    <path d="M204 68v137M394 68v137M584 68v137M774 68v137M964 68v137" stroke="#c2d0dd" stroke-dasharray="4 4" fill="none"/>
+    <g font-size="17" text-anchor="middle" fill="#476177">
+      <text x="204" y="229">0 s</text><text x="394" y="229">5 s</text><text x="584" y="229">10 s</text><text x="774" y="229">15 s</text><text x="964" y="229">20 s</text>
+    </g>
+    <g font-weight="bold" font-size="21">
+      <text x="30" y="110">Plausible</text><text x="30" y="177">UptimeRobot</text>
+      <text x="865" y="110">17 s</text><text x="979" y="177">20 s</text>
+      <g clip-path="url(#row-a)"><path d="M204 80h266v46H204Z" fill="#006c5f"/><path d="M470 80h380v46H470Z" fill="#3059aa"/></g>
+      <g clip-path="url(#row-b)"><path d="M204 147h380v46H204Z" fill="#006c5f"/><path d="M584 147h380v46H584Z" fill="#3059aa"/></g>
+      <g text-anchor="middle" font-size="19" fill="#fff">
+        <text x="337" y="110">7 s</text><text x="660" y="110">10 s</text>
+        <text x="394" y="177">10 s</text><text x="774" y="177">10 s</text>
+      </g>
+    </g>
+  </g>
+</svg>
