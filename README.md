@@ -8,9 +8,9 @@ Compare a product with two competitors, check the sources and send the report fr
 
 Can customer B send customer A’s report? Follow both reports from Gmail sign-in through research and delivery, then watch the API block a cross-account request.
 
-**56 seconds** · English captions · Unmute the player to hear the narration.
+**56 seconds** · 720p · English captions · Unmute the player to hear the narration.
 
-https://github.com/user-attachments/assets/1fe12064-4605-4d6f-bfa5-30af3abe3611
+https://github.com/user-attachments/assets/10abf4f7-7452-48d9-aadf-443601796e3b
 
 ## How the workflow keeps customers separate
 
@@ -120,7 +120,7 @@ The demo runs on macOS or a Unix-like host with a POSIX shell, Node.js and npm f
 
 ### 2. Initialise the database
 
-Run from the repository root. Replace the client file path with your local download. Use the same absolute data directory in every terminal. The [example environment file](.env.example) documents names only and is never loaded automatically.
+Run from the repository root. Replace the client file path with your local download. Use the same absolute data directory in every terminal. The [environment template](.env.example) explains all five settings and their defaults. The app reads exported variables. To use a local copy, edit it and run `set -a; . ./.env; set +a` from the repository root. Keep credentials outside Git.
 
 ```sh
 export INTEL_DATA_DIR="$PWD/../intel-private"
