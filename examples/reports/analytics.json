@@ -1,0 +1,230 @@
+{
+  "sector": "Web analytics",
+  "theme": "teal",
+  "decision": {
+    "text": "Show buyers how to switch from Google Analytics before changing prices.",
+    "refs": [
+      "S2",
+      "S4"
+    ]
+  },
+  "comparison": {
+    "text": "Simple Analytics lets teams compare traffic with Google Analytics 4 (GA4). Fathom offers to import GA4 history. Plausible could show buyers how to explain a difference between two traffic counts.",
+    "refs": [
+      "S2",
+      "S4"
+    ]
+  },
+  "profiles": [
+    {
+      "company": "Plausible",
+      "product": {
+        "text": "An open-source, cookieless dashboard brings referrals, page visits and conversions into one view.",
+        "refs": [
+          "S1"
+        ]
+      },
+      "packaging": {
+        "text": "Offers a trial and plans based on pageviews. The source mixes billing periods, so a monthly rate is unclear.",
+        "refs": [
+          "S1"
+        ]
+      },
+      "message": {
+        "text": "The homepage puts a simple dashboard and cookieless tracking at the centre of its pitch.",
+        "refs": [
+          "S1"
+        ]
+      },
+      "audience": {
+        "text": "Small product or publishing teams that need a quick daily view of traffic and conversions.",
+        "refs": [
+          "S1"
+        ]
+      },
+      "strength": {
+        "text": "A single view can simplify routine checks.",
+        "refs": [
+          "S1"
+        ]
+      },
+      "tradeoff": {
+        "text": "Buyers with existing reports may still need a migration example.",
+        "refs": [
+          "S1"
+        ]
+      }
+    },
+    {
+      "company": "Simple Analytics",
+      "product": {
+        "text": "Runs alongside GA4 and can feed existing dashboards or data warehouses.",
+        "refs": [
+          "S2"
+        ]
+      },
+      "packaging": {
+        "text": "The Hobby plan covers one user, five sites and one month of history. The paid example lacks a confirmed traffic volume.",
+        "refs": [
+          "S3"
+        ]
+      },
+      "message": {
+        "text": "A side-by-side comparison with GA4 gives buyers a way to evaluate the product.",
+        "refs": [
+          "S2"
+        ]
+      },
+      "audience": {
+        "text": "Analysts who need to explain traffic differences while keeping current reports running.",
+        "refs": [
+          "S2"
+        ]
+      },
+      "strength": {
+        "text": "Parallel tracking makes discrepancies visible.",
+        "refs": [
+          "S2"
+        ]
+      },
+      "tradeoff": {
+        "text": "Maintaining two systems during a trial takes extra work.",
+        "refs": [
+          "S2"
+        ]
+      }
+    },
+    {
+      "company": "Fathom Analytics",
+      "product": {
+        "text": "Combines cookieless analytics, GA4 history imports and shared access for teams.",
+        "refs": [
+          "S4"
+        ]
+      },
+      "packaging": {
+        "text": "Starts at $15 per month for 100,000 pageviews and 50 sites, with unlimited team members.",
+        "refs": [
+          "S5"
+        ]
+      },
+      "message": {
+        "text": "Fathom emphasises carrying over historical data and inviting colleagues.",
+        "refs": [
+          "S4",
+          "S5"
+        ]
+      },
+      "audience": {
+        "text": "Agencies and multi-site teams that regularly share reports with colleagues.",
+        "refs": [
+          "S4",
+          "S5"
+        ]
+      },
+      "strength": {
+        "text": "Adding colleagues need not increase seat costs.",
+        "refs": [
+          "S5"
+        ]
+      },
+      "tradeoff": {
+        "text": "Teams with more traffic should confirm the next pageview allowance.",
+        "refs": [
+          "S5"
+        ]
+      }
+    }
+  ],
+  "price_note": "A trial, a limited plan and a starting rate cover different needs. Match pageviews, site count, history and team access before comparing costs.",
+  "opportunity": {
+    "text": "Show how to reconcile a sample traffic discrepancy. A worked example could help a buyer decide whether Plausible fits their reporting routine.",
+    "refs": [
+      "S1",
+      "S2"
+    ]
+  },
+  "threat": {
+    "text": "An agency concerned about historical continuity or access costs may find Fathom’s import and team terms easier to evaluate.",
+    "refs": [
+      "S4",
+      "S5"
+    ]
+  },
+  "hypothesis": {
+    "text": "Some teams may want both a simple daily dashboard and a way to check the numbers against existing reports. Ask recent trial users about the last discrepancy they investigated and whether it delayed a purchase.",
+    "refs": [
+      "S1",
+      "S2",
+      "S4"
+    ]
+  },
+  "actions": [
+    {
+      "action": "Test a GA4 comparison page with prospective switchers.",
+      "rationale": {
+        "text": "Show how to investigate two different traffic counts. Simple Analytics already invites buyers to make that comparison.",
+        "refs": [
+          "S2"
+        ]
+      },
+      "metric": "Trial signups per eligible visitor versus the current page."
+    },
+    {
+      "action": "Show agencies two bills at the same traffic volume.",
+      "rationale": {
+        "text": "Vary the team size using actual plan terms. Fathom’s unlimited team access gives agencies a reason to ask about seat costs.",
+        "refs": [
+          "S5"
+        ]
+      },
+      "metric": "Share of agency trials that invite a colleague and then convert."
+    },
+    {
+      "action": "Publish a short guide to exporting a first report.",
+      "rationale": {
+        "text": "Demonstrate a supported export into an existing dashboard. Simple Analytics highlights continuity with reporting tools.",
+        "refs": [
+          "S2"
+        ]
+      },
+      "metric": "Share of guide readers who complete their first export."
+    }
+  ],
+  "company": "Plausible",
+  "date": "16 December 2026",
+  "reviewed": true,
+  "model": "gemini-3.1-flash-lite",
+  "sources": {
+    "S1": {
+      "company": "Plausible",
+      "url": "https://plausible.io/",
+      "date": "16 Dec 2026"
+    },
+    "S2": {
+      "company": "Simple Analytics",
+      "url": "https://www.simpleanalytics.com/",
+      "date": "16 Dec 2026"
+    },
+    "S3": {
+      "company": "Simple Analytics",
+      "url": "https://www.simpleanalytics.com/pricing",
+      "date": "16 Dec 2026"
+    },
+    "S4": {
+      "company": "Fathom Analytics",
+      "url": "https://usefathom.com/",
+      "date": "16 Dec 2026"
+    },
+    "S5": {
+      "company": "Fathom Analytics",
+      "url": "https://usefathom.com/pricing",
+      "date": "16 Dec 2026"
+    }
+  },
+  "limitations": [
+    "Plausible · Exact comparable price unavailable. Check billing terms on the original site.",
+    "Simple Analytics · Exact comparable price unavailable. Check billing terms on the original site."
+  ],
+  "withheld": 0
+}

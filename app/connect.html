@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect Gmail · Competitive Intelligence</title>
+<style>
+*{box-sizing:border-box}body{background:#f0f4f5;color:#193549;font:16px/1.55 system-ui;margin:0;padding:6vw}
+main{margin:5vh auto;background:white;max-width:520px;border:1px solid #dce5e8;border-radius:18px;padding:clamp(22px,5vw,44px)}
+small{font-size:11px;letter-spacing:.14em;font-weight:bold;color:#086653}h1{font-size:30px;line-height:1.2;margin:12px 0}
+label{font-weight:600}input,button{font:inherit;padding:12px 14px;border-radius:8px;width:100%;margin-top:8px}
+input{border:1px solid #9cadb6}button{background:#086653;color:white;font-weight:650;cursor:pointer;border:0}
+button:disabled{opacity:.55}a{color:#086653}footer{border-top:1px solid #dce5e8;margin-top:24px;padding-top:16px;font-size:14px}
+#message{background:#eef8f5;border-radius:7px;padding:12px}#message:empty{display:none}
+</style></head><body><main>
+<small>COMPETITIVE INTELLIGENCE</small>
+<h1>Connect Gmail</h1>
+<p>Check the customer first, then choose that customer’s sender account in Google.</p>
+<form><label for="key">Customer API key</label>
+<input id="key" type="password" placeholder="Local customer key only" required autocomplete="off" spellcheck="false">
+<button>Check customer</button></form>
+<p id="message" role="status"></p>
+<button id="link" hidden>Continue with Google</button>
+<footer>Use the local key for A or B. Keep Google credentials and Gemini keys out of this form. Connecting saves an encrypted refresh token so the backend can send a report when requested. No email is sent here.<p><a href="/docs">API documentation</a></p></footer>
+<script>
+const input=document.querySelector('#key'), statusLine=document.querySelector('#message'), link=document.querySelector('#link');
+if(location.search==='?connected=1'){statusLine.textContent='Google connection saved. Check the customer key again to verify the sender.';history.replaceState(null,'','/')}
+input.oninput=()=>{link.hidden=true;statusLine.textContent=''};
+async function request(path,method='GET'){
+ const r=await fetch(path,{method,headers:{'X-API-Key':input.value.trim()}});
+ if(!r.ok)throw new Error(r.status===401?'Check the local customer key.':'Request failed. Try again.');
+ return r;
+}
+document.querySelector('form').onsubmit=async e=>{
+ e.preventDefault();link.hidden=true;input.disabled=true;
+ try{
+  const data=await (await request('/gmail/status')).json();
+  statusLine.textContent='Customer '+data.customer+' · '+(data.connected?'Connected to '+data.sender:'No saved sender yet.');
+  link.textContent=(data.connected?'Reconnect':'Connect')+' customer '+data.customer+' with Google';
+  link.hidden=false;
+ }catch(err){statusLine.textContent=err.message}finally{input.disabled=false}
+};
+link.onclick=async()=>{
+ link.disabled=true;
+ try{await request('/gmail/connect','POST');input.value='';location.assign('/gmail/authorize')}
+ catch(err){statusLine.textContent=err.message;link.disabled=false}
+};
+</script></main></body></html>

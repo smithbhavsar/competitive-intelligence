@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>UptimeRobot · Competitive analysis · 16 December 2026</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102942;--muted:#506276;--line:#d5e0e6;--accent:#00685c;--light:#e9f6f2;--bright:#71e6c7;--serif:Georgia,'Times New Roman',serif;--mono:'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace}
+body.blue{--accent:#244fab;--light:#eff4ff;--bright:#95c5ff}
+body{margin:0;background:#eaf0f4;color:var(--ink);font:16px/1.52 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(40px,6.6vw,76px);margin:9px 0 12px}
+h2{font-size:clamp(29px,4.6vw,42px);margin:10px 0 18px}
+h3{font-size:1.16em;line-height:1.32;letter-spacing:-.018em}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:3px solid #d39100;outline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+main{max-width:1060px;margin:32px auto;padding:0 18px}
+article{background:white;margin-bottom:26px;padding:44px 6% 30px;box-shadow:0 8px 26px #1f344611}
+.hero{background:#102942;color:white;margin:-44px -6.82% 36px;position:relative;overflow:hidden;padding:30px 6% 42px}
+.hero svg{height:77%;width:48%;position:absolute;bottom:0;right:0;color:var(--bright);pointer-events:none}
+.hero .label{color:var(--bright)}
+.hero .intro{max-width:74%;position:relative;margin-top:42px}
+.hero p{color:#e3eff7;font-size:1.03em}
+.rail,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}
+.rail{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:30px;color:var(--muted)}
+.hero .rail{border-color:#ffffff40;color:white}
+.label,.rail,footer,.index,.cell-label{font:600 .75em/1.4 var(--mono);text-transform:uppercase;letter-spacing:.095em}
+.label,.cell-label{color:var(--accent)}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{display:inline-block;flex:none;width:6px;height:20px;transform:skew(-20deg);background:var(--bright);box-shadow:9px 0 0 #a5bfd5,18px 0 0 white;margin:0 20px 0 4px}
+.rail span:last-child,footer span:last-child{text-align:right}
+.lead{font-size:1.09em;line-height:1.55;max-width:80ch;color:var(--muted)}
+sup{white-space:nowrap;font:600 .72em/0 var(--mono);vertical-align:super}
+sup a{text-decoration:none;margin-left:3px}
+sup a:hover{text-decoration:underline}
+.sub{margin:34px 0 14px;font-size:1.37em}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:.95em}
+th,td{padding:17px 15px;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{border-top:2px solid var(--ink);color:var(--muted);font-size:.86em;padding-top:11px;padding-bottom:11px}
+th:first-child{width:21%;padding-left:9px}
+th:nth-child(2){width:39%}
+tbody th{font-size:1.06em}
+tbody tr:first-child{background:var(--light)}
+tbody tr:first-child th{color:var(--accent)}
+.cell-label{display:none}
+.note, .method{color:var(--muted);margin-top:17px;font-size:.89em}
+.note b,.method b{color:var(--ink)}
+footer{margin-top:32px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;font-size:.69em}
+.profiles{margin:22px 0 30px}
+.profile{display:grid;grid-template-columns:1.04fr 1fr 1fr;gap:24px;border-top:1px solid var(--line);padding:22px 0;font-size:.95em}
+.profile:first-child{border-top:2px solid var(--ink)}
+.profile:last-child{border-bottom:1px solid var(--line)}
+.profile h3,.profile .label,.strategy .label,.metric .label{margin-bottom:7px;display:block}
+.profile h3{color:var(--accent)}
+.profile .message,.test p{color:var(--muted)}
+.strategy{display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:.96em}
+.hypothesis{grid-column:1/-1;padding:22px 24px;background:var(--light);border-left:3px solid var(--accent)}
+.tests{padding:0;list-style:none;margin:22px 0 32px;border-top:2px solid var(--ink)}
+.test{display:grid;grid-template-columns:48px 1.8fr 1fr;gap:20px;align-items:start;padding:24px 0;border-bottom:1px solid var(--line)}
+.index{font:normal 2em/1 var(--serif);letter-spacing:-.05em;color:var(--accent)}
+.test p{font-size:.93em;margin-top:7px}
+.metric{font-size:.93em;border-left:2px solid var(--line);padding-left:18px}
+.sources{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px;list-style:none;padding:0}
+.sources li{padding:11px 0;display:flex;gap:12px;align-items:baseline;font-size:.92em}
+.sources small{display:block;color:var(--muted);font-size:.87em;margin-top:3px}
+.sources b{font:600 .85em var(--mono);color:var(--accent)}
+.sources a{font-weight:600}
+.method{padding-top:16px;border-top:1px solid var(--line)}
+.method ul{margin:6px 0;padding-left:1.2em}
+@media screen and (max-width:740px){
+  main{margin:0;padding:0}
+  article{margin:0 0 10px;padding:26px 5%}
+  .hero{margin:-26px -5.55% 28px;padding:22px 5% 30px}
+  .hero .intro{max-width:100%;margin-top:32px}
+  .hero svg{opacity:.32;width:72%}
+  .hero p{max-width:84%}
+  .rail,footer{font-size:10px;letter-spacing:.045em}
+  .mark{transform:scale(.8) skew(-20deg);margin-right:14px}
+  .lead{font-size:1em}
+  table,tbody,tr,tbody th,td{display:block;width:100%}
+  thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  tr{border-top:1px solid var(--line);padding:18px 12px}
+  tbody th:first-child,td{padding:0;border:none;width:100%}
+  tbody th{font-size:1.25em}
+  .cell-label{display:block;margin:14px 0 5px}
+  .profile,.strategy,.sources{grid-template-columns:1fr;gap:16px}
+  .sources{gap:0}
+  .test{grid-template-columns:32px 1fr;gap:14px}
+  .metric{grid-column:2;padding-left:12px}
+  .hypothesis{padding:16px}
+  .index{font-size:1.6em}
+}
+@page{size:A4;margin:14mm 15mm}
+@media print{
+  body{font-size:10pt;background:white;line-height:1.42;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  main{max-width:none;margin:0;padding:0}
+  article{margin:0;padding:0;box-shadow:none}
+  article+article{break-before:page}
+  .hero{margin:0 0 7mm;padding:6mm 7mm 8mm}
+  .hero .intro{margin-top:8mm}
+  h1{font-size:39pt}
+  h2{font-size:23pt;margin:2mm 0 4mm}
+  .rail{padding-bottom:3mm;margin-bottom:6mm}
+  .sub{margin:6mm 0 3mm}
+  th,td{padding:3.5mm 3mm}
+  .profiles,.tests{margin:5mm 0 6mm}
+  .profile,.test{padding:4.5mm 0;gap:4mm}
+  .test{grid-template-columns:9mm 1.8fr 1fr}
+  .strategy{gap:4mm}
+  .hypothesis{padding:4mm}
+  .sources li{padding:2mm 0}
+  .method,.note{margin-top:3mm}
+  footer{margin-top:6mm;padding-top:3mm}
+  tr,.test,.profile,.strategy>div,.sources li,.method,.hero,footer{break-inside:avoid}
+  h2,h3,.rail,.label{break-after:avoid}
+}
+</style>
+</head>
+<body class="blue">
+<main>
+<article aria-labelledby="title">
+<header class="hero">
+<svg viewBox="0 0 460 280" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+<path opacity="0.14" d="M0 265 H115 L159 180 L201 244 L257 90 L328 218 L460 147"/>
+<path opacity="0.165" d="M0 263 H118 L162 178 L204 242 L260 88 L331 216 L460 144"/>
+<path opacity="0.19" d="M0 261 H121 L165 176 L207 240 L263 86 L334 214 L460 141"/>
+<path opacity="0.215" d="M0 259 H124 L168 174 L210 238 L266 84 L337 212 L460 138"/>
+<path opacity="0.24" d="M0 257 H127 L171 172 L213 236 L269 82 L340 210 L460 135"/>
+<path opacity="0.265" d="M0 255 H130 L174 170 L216 234 L272 80 L343 208 L460 132"/>
+<path opacity="0.29" d="M0 253 H133 L177 168 L219 232 L275 78 L346 206 L460 129"/>
+<path opacity="0.315" d="M0 251 H136 L180 166 L222 230 L278 76 L349 204 L460 126"/>
+<path opacity="0.34" d="M0 249 H139 L183 164 L225 228 L281 74 L352 202 L460 123"/>
+<path opacity="0.365" d="M0 247 H142 L186 162 L228 226 L284 72 L355 200 L460 120"/>
+<path opacity="0.39" d="M0 245 H145 L189 160 L231 224 L287 70 L358 198 L460 117"/>
+<path opacity="0.415" d="M0 243 H148 L192 158 L234 222 L290 68 L361 196 L460 114"/>
+<path opacity="0.44" d="M0 241 H151 L195 156 L237 220 L293 66 L364 194 L460 111"/>
+<path opacity="0.465" d="M0 239 H154 L198 154 L240 218 L296 64 L367 192 L460 108"/>
+<path opacity="0.49" d="M0 237 H157 L201 152 L243 216 L299 62 L370 190 L460 105"/>
+<path opacity="0.515" d="M0 235 H160 L204 150 L246 214 L302 60 L373 188 L460 102"/>
+<path opacity="0.54" d="M0 233 H163 L207 148 L249 212 L305 58 L376 186 L460 99"/>
+<path opacity="0.565" d="M0 231 H166 L210 146 L252 210 L308 56 L379 184 L460 96"/>
+<path opacity="0.59" d="M0 229 H169 L213 144 L255 208 L311 54 L382 182 L460 93"/>
+<path opacity="0.615" d="M0 227 H172 L216 142 L258 206 L314 52 L385 180 L460 90"/>
+<path opacity="0.64" d="M0 225 H175 L219 140 L261 204 L317 50 L388 178 L460 87"/>
+<path opacity="0.665" d="M0 223 H178 L222 138 L264 202 L320 48 L391 176 L460 84"/>
+<path opacity="0.69" d="M0 221 H181 L225 136 L267 200 L323 46 L394 174 L460 81"/>
+<path opacity="0.715" d="M0 219 H184 L228 134 L270 198 L326 44 L397 172 L460 78"/>
+<path opacity="0.74" d="M0 217 H187 L231 132 L273 196 L329 42 L400 170 L460 75"/>
+<path opacity="0.765" d="M0 215 H190 L234 130 L276 194 L332 40 L403 168 L460 72"/>
+<path opacity="0.79" d="M0 213 H193 L237 128 L279 192 L335 38 L406 166 L460 69"/>
+<path opacity="0.815" d="M0 211 H196 L240 126 L282 190 L338 36 L409 164 L460 66"/>
+</svg>
+<div class="rail"><span class="brand"><i class="mark" aria-hidden="true"></i>Competitive intelligence</span><span>16 December 2026</span></div>
+<div class="intro"><div class="label">Uptime monitoring</div>
+<h1 id="title">UptimeRobot</h1>
+<p>Compared with Better Stack and StatusCake</p></div>
+</header>
+<div class="label">Executive summary</div>
+<h2>Test what teams need immediately after a downtime alert.</h2>
+<p class="lead">Better Stack helps teams identify who should respond and investigate the incident. StatusCake connects uptime with page speed. UptimeRobot can test which question users want answered first when they consider upgrading.<sup><a href="https://betterstack.com/uptime" rel="noreferrer" title="Better Stack · https://betterstack.com/uptime" aria-label="Source 3 from Better Stack">[3]</a><a href="https://www.statuscake.com/" rel="noreferrer" title="StatusCake · https://www.statuscake.com/" aria-label="Source 5 from StatusCake">[5]</a></sup></p>
+<h3 class="sub">What each vendor offers</h3>
+<table aria-label="Product and pricing comparison">
+<thead><tr><th scope="col">Company</th><th scope="col">Product and features</th><th scope="col">Pricing and packaging</th></tr></thead>
+<tbody>
+<tr><th scope="row">UptimeRobot</th><td><span class="cell-label">Product and features</span>Checks websites and APIs and sends email, SMS and Slack alerts. Check intervals range from 15 seconds to five minutes by plan and configuration.<sup><a href="https://uptimerobot.com/" rel="noreferrer" title="UptimeRobot · https://uptimerobot.com/" aria-label="Source 1 from UptimeRobot">[1]</a></sup></td><td><span class="cell-label">Pricing and packaging</span>Advertises 50 free monitors. Verify the interval for each plan before assuming the fastest checks are included.<sup><a href="https://uptimerobot.com/" rel="noreferrer" title="UptimeRobot · https://uptimerobot.com/" aria-label="Source 1 from UptimeRobot">[1]</a><a href="https://uptimerobot.com/pricing/" rel="noreferrer" title="UptimeRobot · https://uptimerobot.com/pricing/" aria-label="Source 2 from UptimeRobot">[2]</a></sup></td></tr>
+<tr><th scope="row">Better Stack</th><td><span class="cell-label">Product and features</span>Combines error screenshots and incident timelines with on-call scheduling.<sup><a href="https://betterstack.com/uptime" rel="noreferrer" title="Better Stack · https://betterstack.com/uptime" aria-label="Source 3 from Better Stack">[3]</a><a href="https://betterstack.com/pricing" rel="noreferrer" title="Better Stack · https://betterstack.com/pricing" aria-label="Source 4 from Better Stack">[4]</a></sup></td><td><span class="cell-label">Pricing and packaging</span>Offers 10 free monitors, 10 heartbeats and a status page, with three-minute checks. Monitor and responder charges are separate.<sup><a href="https://betterstack.com/uptime" rel="noreferrer" title="Better Stack · https://betterstack.com/uptime" aria-label="Source 3 from Better Stack">[3]</a><a href="https://betterstack.com/pricing" rel="noreferrer" title="Better Stack · https://betterstack.com/pricing" aria-label="Source 4 from Better Stack">[4]</a></sup></td></tr>
+<tr><th scope="row">StatusCake</th><td><span class="cell-label">Product and features</span>Monitors uptime, page speed, SSL certificates and domains. Advertises checks as frequent as 30 seconds.<sup><a href="https://www.statuscake.com/" rel="noreferrer" title="StatusCake · https://www.statuscake.com/" aria-label="Source 5 from StatusCake">[5]</a></sup></td><td><span class="cell-label">Pricing and packaging</span>Offers a seven-day trial of paid plans. Confirm the rate, billing period and check frequency for the chosen tier.<sup><a href="https://www.statuscake.com/pricing/" rel="noreferrer" title="StatusCake · https://www.statuscake.com/pricing/" aria-label="Source 6 from StatusCake">[6]</a></sup></td></tr>
+</tbody></table>
+<p class="note"><b>Pricing limits.</b> The available prices cover different plans and billing terms. Match endpoint counts, intervals, notification channels and responder access before ranking plans.</p>
+<footer><span>UptimeRobot · Uptime monitoring</span><span>Section 01 / 03</span></footer>
+
+</article>
+<article aria-labelledby="positioning">
+<header class="rail"><span>UptimeRobot · Competitive positioning</span><span>16 December 2026</span></header>
+
+<div class="label">Buyer perspective</div>
+<h2 id="positioning">Where the offers differ</h2>
+<p class="lead">Each profile pairs the vendor’s sales message with a likely buyer and a trade-off to explore in customer interviews.</p>
+<div class="profiles">
+<section class="profile">
+<div><h3>UptimeRobot</h3><p class="message">The free monitor allowance gives buyers a concrete starting point for coverage.<sup><a href="https://uptimerobot.com/" rel="noreferrer" title="UptimeRobot · https://uptimerobot.com/" aria-label="Source 1 from UptimeRobot">[1]</a></sup></p></div>
+<div><span class="label">Likely fit</span>Website operators and small engineering teams responsible for many endpoints.<sup><a href="https://uptimerobot.com/" rel="noreferrer" title="UptimeRobot · https://uptimerobot.com/" aria-label="Source 1 from UptimeRobot">[1]</a></sup></div>
+<div><span class="label">Strength &amp; trade-off</span>Teams can cover many endpoints at entry level.<sup><a href="https://uptimerobot.com/" rel="noreferrer" title="UptimeRobot · https://uptimerobot.com/" aria-label="Source 1 from UptimeRobot">[1]</a></sup> A time-sensitive service may need a different check interval.<sup><a href="https://uptimerobot.com/" rel="noreferrer" title="UptimeRobot · https://uptimerobot.com/" aria-label="Source 1 from UptimeRobot">[1]</a><a href="https://uptimerobot.com/pricing/" rel="noreferrer" title="UptimeRobot · https://uptimerobot.com/pricing/" aria-label="Source 2 from UptimeRobot">[2]</a></sup></div>
+</section>
+<section class="profile">
+<div><h3>Better Stack</h3><p class="message">The product page follows an incident from detection to investigation and handoff.<sup><a href="https://betterstack.com/uptime" rel="noreferrer" title="Better Stack · https://betterstack.com/uptime" aria-label="Source 3 from Better Stack">[3]</a><a href="https://betterstack.com/pricing" rel="noreferrer" title="Better Stack · https://betterstack.com/pricing" aria-label="Source 4 from Better Stack">[4]</a></sup></p></div>
+<div><span class="label">Likely fit</span>Engineering teams that rotate on-call duties and need context when a new responder takes over.<sup><a href="https://betterstack.com/uptime" rel="noreferrer" title="Better Stack · https://betterstack.com/uptime" aria-label="Source 3 from Better Stack">[3]</a><a href="https://betterstack.com/pricing" rel="noreferrer" title="Better Stack · https://betterstack.com/pricing" aria-label="Source 4 from Better Stack">[4]</a></sup></div>
+<div><span class="label">Strength &amp; trade-off</span>A timeline can help the next responder catch up.<sup><a href="https://betterstack.com/uptime" rel="noreferrer" title="Better Stack · https://betterstack.com/uptime" aria-label="Source 3 from Better Stack">[3]</a><a href="https://betterstack.com/pricing" rel="noreferrer" title="Better Stack · https://betterstack.com/pricing" aria-label="Source 4 from Better Stack">[4]</a></sup> A solo operator may have less use for coordination tools.<sup><a href="https://betterstack.com/uptime" rel="noreferrer" title="Better Stack · https://betterstack.com/uptime" aria-label="Source 3 from Better Stack">[3]</a></sup></div>
+</section>
+<section class="profile">
+<div><h3>StatusCake</h3><p class="message">StatusCake presents page speed alongside availability and certificate monitoring.<sup><a href="https://www.statuscake.com/" rel="noreferrer" title="StatusCake · https://www.statuscake.com/" aria-label="Source 5 from StatusCake">[5]</a></sup></p></div>
+<div><span class="label">Likely fit</span>Teams responsible for customer-facing sites where slow pages can matter even when a site stays online.<sup><a href="https://www.statuscake.com/" rel="noreferrer" title="StatusCake · https://www.statuscake.com/" aria-label="Source 5 from StatusCake">[5]</a></sup></div>
+<div><span class="label">Strength &amp; trade-off</span>Page speed adds context to availability. It may matter less to a team focused on internal APIs.<sup><a href="https://www.statuscake.com/" rel="noreferrer" title="StatusCake · https://www.statuscake.com/" aria-label="Source 5 from StatusCake">[5]</a></sup></div>
+</section>
+</div>
+<h3 class="sub">Implications for UptimeRobot</h3>
+<div class="strategy">
+<div><span class="label">Opportunity</span>Show a free user how to read a slowdown alongside an outage using information available on their plan. Test whether the extra context makes an upgrade worth exploring.<sup><a href="https://uptimerobot.com/" rel="noreferrer" title="UptimeRobot · https://uptimerobot.com/" aria-label="Source 1 from UptimeRobot">[1]</a><a href="https://www.statuscake.com/" rel="noreferrer" title="StatusCake · https://www.statuscake.com/" aria-label="Source 5 from StatusCake">[5]</a></sup></div>
+<div><span class="label">Competitive risk</span>A team with rotating shifts may favour Better Stack if assigning a responder and passing on incident details are central to its buying decision.<sup><a href="https://betterstack.com/uptime" rel="noreferrer" title="Better Stack · https://betterstack.com/uptime" aria-label="Source 3 from Better Stack">[3]</a><a href="https://betterstack.com/pricing" rel="noreferrer" title="Better Stack · https://betterstack.com/pricing" aria-label="Source 4 from Better Stack">[4]</a></sup></div>
+<div class="hypothesis"><span class="label">Market hypothesis</span>Some teams may want the same alert to explain what slowed down and who should respond. Ask teams to reconstruct their last incident and identify where they had to switch tools.<sup><a href="https://betterstack.com/uptime" rel="noreferrer" title="Better Stack · https://betterstack.com/uptime" aria-label="Source 3 from Better Stack">[3]</a><a href="https://www.statuscake.com/" rel="noreferrer" title="StatusCake · https://www.statuscake.com/" aria-label="Source 5 from StatusCake">[5]</a></sup></div>
+</div>
+<footer><span>UptimeRobot · Uptime monitoring</span><span>Section 02 / 03</span></footer>
+
+</article>
+<article aria-labelledby="actions">
+<header class="rail"><span>UptimeRobot · Recommendations</span><span>16 December 2026</span></header>
+
+<div class="label">Priorities for UptimeRobot</div>
+<h2 id="actions">Three experiments, in order</h2>
+<ol class="tests">
+<li class="test"><span class="index" aria-hidden="true">01</span>
+<div><h3>Test an alert example with free users.</h3><p>Pair downtime with available response-time information. StatusCake’s emphasis on speed gives a reason to test this message.<sup><a href="https://uptimerobot.com/" rel="noreferrer" title="UptimeRobot · https://uptimerobot.com/" aria-label="Source 1 from UptimeRobot">[1]</a><a href="https://www.statuscake.com/" rel="noreferrer" title="StatusCake · https://www.statuscake.com/" aria-label="Source 5 from StatusCake">[5]</a></sup></p></div>
+<div class="metric"><span class="label">What to measure</span>Upgrade-page visits per exposed user versus the current message.</div></li>
+<li class="test"><span class="index" aria-hidden="true">02</span>
+<div><h3>Interview teams with several alert recipients.</h3><p>Ask how they assigned their last incident and which tools they used. Better Stack highlights this handoff.<sup><a href="https://betterstack.com/uptime" rel="noreferrer" title="Better Stack · https://betterstack.com/uptime" aria-label="Source 3 from Better Stack">[3]</a><a href="https://betterstack.com/pricing" rel="noreferrer" title="Better Stack · https://betterstack.com/pricing" aria-label="Source 4 from Better Stack">[4]</a></sup></p></div>
+<div class="metric"><span class="label">What to measure</span>Share of teams reporting manual handoffs or missed alerts.</div></li>
+<li class="test"><span class="index" aria-hidden="true">03</span>
+<div><h3>Compare plans at the same endpoint count.</h3><p>Label the check interval for every offer. A free monitor allowance alone can obscure differences in detection time.<sup><a href="https://uptimerobot.com/" rel="noreferrer" title="UptimeRobot · https://uptimerobot.com/" aria-label="Source 1 from UptimeRobot">[1]</a><a href="https://uptimerobot.com/pricing/" rel="noreferrer" title="UptimeRobot · https://uptimerobot.com/pricing/" aria-label="Source 2 from UptimeRobot">[2]</a><a href="https://betterstack.com/uptime" rel="noreferrer" title="Better Stack · https://betterstack.com/uptime" aria-label="Source 3 from Better Stack">[3]</a></sup></p></div>
+<div class="metric"><span class="label">What to measure</span>Signups per guide visitor and the share that activate a monitor.</div></li>
+</ol>
+<h3 class="sub">Sources and scope</h3>
+<ol class="sources">
+<li><b>[1]</b><div><a href="https://uptimerobot.com/" rel="noreferrer">UptimeRobot · Product ↗</a><small>uptimerobot.com/ · 16 Dec 2026</small></div></li>
+<li><b>[2]</b><div><a href="https://uptimerobot.com/pricing/" rel="noreferrer">UptimeRobot · Pricing ↗</a><small>uptimerobot.com/pricing/ · 16 Dec 2026</small></div></li>
+<li><b>[3]</b><div><a href="https://betterstack.com/uptime" rel="noreferrer">Better Stack · Product ↗</a><small>betterstack.com/uptime · 16 Dec 2026</small></div></li>
+<li><b>[4]</b><div><a href="https://betterstack.com/pricing" rel="noreferrer">Better Stack · Pricing ↗</a><small>betterstack.com/pricing · 16 Dec 2026</small></div></li>
+<li><b>[5]</b><div><a href="https://www.statuscake.com/" rel="noreferrer">StatusCake · Product ↗</a><small>www.statuscake.com/ · 16 Dec 2026</small></div></li>
+<li><b>[6]</b><div><a href="https://www.statuscake.com/pricing/" rel="noreferrer">StatusCake · Pricing ↗</a><small>www.statuscake.com/pricing/ · 16 Dec 2026</small></div></li>
+</ol>
+<div class="method"><b>Reviewed Gemini analysis.</b> This comparison uses 6 public vendor pages. Vendor claims have not been independently tested. The sources cannot establish sales, adoption or the effect of any proposed experiment.
+</div>
+<footer><span>UptimeRobot · Uptime monitoring</span><span>Section 03 / 03</span></footer>
+
+</article>
+</main>
+</body>
+</html>

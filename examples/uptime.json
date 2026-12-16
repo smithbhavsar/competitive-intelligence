@@ -1,0 +1,9 @@
+{
+  "company": {"name": "UptimeRobot", "website": "https://uptimerobot.com"},
+  "competitors": [
+    {"name": "Better Stack", "website": "https://betterstack.com"},
+    {"name": "StatusCake", "website": "https://www.statuscake.com"}
+  ],
+  "priorities": ["monitoring intervals", "alerts", "pricing"],
+  "recipient": "monitoring-review@example.com"
+}

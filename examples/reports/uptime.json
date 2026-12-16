@@ -1,0 +1,244 @@
+{
+  "sector": "Uptime monitoring",
+  "theme": "blue",
+  "decision": {
+    "text": "Test what teams need immediately after a downtime alert.",
+    "refs": [
+      "S3",
+      "S5"
+    ]
+  },
+  "comparison": {
+    "text": "Better Stack helps teams identify who should respond and investigate the incident. StatusCake connects uptime with page speed. UptimeRobot can test which question users want answered first when they consider upgrading.",
+    "refs": [
+      "S3",
+      "S5"
+    ]
+  },
+  "profiles": [
+    {
+      "company": "UptimeRobot",
+      "product": {
+        "text": "Checks websites and APIs and sends email, SMS and Slack alerts. Check intervals range from 15 seconds to five minutes by plan and configuration.",
+        "refs": [
+          "S1"
+        ]
+      },
+      "packaging": {
+        "text": "Advertises 50 free monitors. Verify the interval for each plan before assuming the fastest checks are included.",
+        "refs": [
+          "S1",
+          "S2"
+        ]
+      },
+      "message": {
+        "text": "The free monitor allowance gives buyers a concrete starting point for coverage.",
+        "refs": [
+          "S1"
+        ]
+      },
+      "audience": {
+        "text": "Website operators and small engineering teams responsible for many endpoints.",
+        "refs": [
+          "S1"
+        ]
+      },
+      "strength": {
+        "text": "Teams can cover many endpoints at entry level.",
+        "refs": [
+          "S1"
+        ]
+      },
+      "tradeoff": {
+        "text": "A time-sensitive service may need a different check interval.",
+        "refs": [
+          "S1",
+          "S2"
+        ]
+      }
+    },
+    {
+      "company": "Better Stack",
+      "product": {
+        "text": "Combines error screenshots and incident timelines with on-call scheduling.",
+        "refs": [
+          "S3",
+          "S4"
+        ]
+      },
+      "packaging": {
+        "text": "Offers 10 free monitors, 10 heartbeats and a status page, with three-minute checks. Monitor and responder charges are separate.",
+        "refs": [
+          "S3",
+          "S4"
+        ]
+      },
+      "message": {
+        "text": "The product page follows an incident from detection to investigation and handoff.",
+        "refs": [
+          "S3",
+          "S4"
+        ]
+      },
+      "audience": {
+        "text": "Engineering teams that rotate on-call duties and need context when a new responder takes over.",
+        "refs": [
+          "S3",
+          "S4"
+        ]
+      },
+      "strength": {
+        "text": "A timeline can help the next responder catch up.",
+        "refs": [
+          "S3",
+          "S4"
+        ]
+      },
+      "tradeoff": {
+        "text": "A solo operator may have less use for coordination tools.",
+        "refs": [
+          "S3"
+        ]
+      }
+    },
+    {
+      "company": "StatusCake",
+      "product": {
+        "text": "Monitors uptime, page speed, SSL certificates and domains. Advertises checks as frequent as 30 seconds.",
+        "refs": [
+          "S5"
+        ]
+      },
+      "packaging": {
+        "text": "Offers a seven-day trial of paid plans. Confirm the rate, billing period and check frequency for the chosen tier.",
+        "refs": [
+          "S6"
+        ]
+      },
+      "message": {
+        "text": "StatusCake presents page speed alongside availability and certificate monitoring.",
+        "refs": [
+          "S5"
+        ]
+      },
+      "audience": {
+        "text": "Teams responsible for customer-facing sites where slow pages can matter even when a site stays online.",
+        "refs": [
+          "S5"
+        ]
+      },
+      "strength": {
+        "text": "Page speed adds context to availability.",
+        "refs": [
+          "S5"
+        ]
+      },
+      "tradeoff": {
+        "text": "It may matter less to a team focused on internal APIs.",
+        "refs": [
+          "S5"
+        ]
+      }
+    }
+  ],
+  "price_note": "The available prices cover different plans and billing terms. Match endpoint counts, intervals, notification channels and responder access before ranking plans.",
+  "opportunity": {
+    "text": "Show a free user how to read a slowdown alongside an outage using information available on their plan. Test whether the extra context makes an upgrade worth exploring.",
+    "refs": [
+      "S1",
+      "S5"
+    ]
+  },
+  "threat": {
+    "text": "A team with rotating shifts may favour Better Stack if assigning a responder and passing on incident details are central to its buying decision.",
+    "refs": [
+      "S3",
+      "S4"
+    ]
+  },
+  "hypothesis": {
+    "text": "Some teams may want the same alert to explain what slowed down and who should respond. Ask teams to reconstruct their last incident and identify where they had to switch tools.",
+    "refs": [
+      "S3",
+      "S5"
+    ]
+  },
+  "actions": [
+    {
+      "action": "Test an alert example with free users.",
+      "rationale": {
+        "text": "Pair downtime with available response-time information. StatusCake’s emphasis on speed gives a reason to test this message.",
+        "refs": [
+          "S1",
+          "S5"
+        ]
+      },
+      "metric": "Upgrade-page visits per exposed user versus the current message."
+    },
+    {
+      "action": "Interview teams with several alert recipients.",
+      "rationale": {
+        "text": "Ask how they assigned their last incident and which tools they used. Better Stack highlights this handoff.",
+        "refs": [
+          "S3",
+          "S4"
+        ]
+      },
+      "metric": "Share of teams reporting manual handoffs or missed alerts."
+    },
+    {
+      "action": "Compare plans at the same endpoint count.",
+      "rationale": {
+        "text": "Label the check interval for every offer. A free monitor allowance alone can obscure differences in detection time.",
+        "refs": [
+          "S1",
+          "S2",
+          "S3"
+        ]
+      },
+      "metric": "Signups per guide visitor and the share that activate a monitor."
+    }
+  ],
+  "company": "UptimeRobot",
+  "date": "16 December 2026",
+  "reviewed": true,
+  "model": "gemini-3.1-flash-lite",
+  "sources": {
+    "S1": {
+      "company": "UptimeRobot",
+      "url": "https://uptimerobot.com/",
+      "date": "16 Dec 2026"
+    },
+    "S2": {
+      "company": "UptimeRobot",
+      "url": "https://uptimerobot.com/pricing/",
+      "date": "16 Dec 2026"
+    },
+    "S3": {
+      "company": "Better Stack",
+      "url": "https://betterstack.com/uptime",
+      "date": "16 Dec 2026"
+    },
+    "S4": {
+      "company": "Better Stack",
+      "url": "https://betterstack.com/pricing",
+      "date": "16 Dec 2026"
+    },
+    "S5": {
+      "company": "StatusCake",
+      "url": "https://www.statuscake.com/",
+      "date": "16 Dec 2026"
+    },
+    "S6": {
+      "company": "StatusCake",
+      "url": "https://www.statuscake.com/pricing/",
+      "date": "16 Dec 2026"
+    }
+  },
+  "limitations": [
+    "UptimeRobot · Exact comparable price unavailable. Check billing terms on the original site.",
+    "Better Stack · Exact comparable price unavailable. Check billing terms on the original site.",
+    "StatusCake · Exact comparable price unavailable. Check billing terms on the original site."
+  ],
+  "withheld": 0
+}

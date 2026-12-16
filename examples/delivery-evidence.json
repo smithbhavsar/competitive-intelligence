@@ -1,0 +1,33 @@
+{
+  "scope": "Local live Gmail run with reviewed reports. Addresses replaced with aliases. Message IDs hashed. Acceptance only, inbox placement unverified.",
+  "distinct_google_senders": 2,
+  "distinct_recipients": 1,
+  "deliveries": [
+    {
+      "customer": "A",
+      "company": "Plausible",
+      "sender_alias": "sender-a@example.test",
+      "recipient_alias": "reviewer@example.test",
+      "sender_matches_connection": true,
+      "recipient_matches_request": true,
+      "attempts": 1,
+      "status": "accepted",
+      "accepted_ist": "2026-12-16T17:25:57+05:30",
+      "message_id_sha256": "82cbfdc882387f0bc8c4bf9c12636775728b847ccee09b01a6c6321d2aa795b8",
+      "html_sha256": "3383920c8d8d14a3daf2d242d431a28de26d0db1c34c4965cdfb06be679bc33f"
+    },
+    {
+      "customer": "B",
+      "company": "UptimeRobot",
+      "sender_alias": "sender-b@example.test",
+      "recipient_alias": "reviewer@example.test",
+      "sender_matches_connection": true,
+      "recipient_matches_request": true,
+      "attempts": 1,
+      "status": "accepted",
+      "accepted_ist": "2026-12-16T17:25:58+05:30",
+      "message_id_sha256": "25a693b87bcf4da9329d24e97955215cff054c79856a1e1c235f41e194d379d4",
+      "html_sha256": "ceba63b21bb9f51b46564cb3c3749ad0a0734aedeed614e1f91981dded2cc082"
+    }
+  ]
+}

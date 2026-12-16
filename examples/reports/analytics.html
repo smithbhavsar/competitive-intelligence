@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Plausible · Competitive analysis · 16 December 2026</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102942;--muted:#506276;--line:#d5e0e6;--accent:#00685c;--light:#e9f6f2;--bright:#71e6c7;--serif:Georgia,'Times New Roman',serif;--mono:'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace}
+body.blue{--accent:#244fab;--light:#eff4ff;--bright:#95c5ff}
+body{margin:0;background:#eaf0f4;color:var(--ink);font:16px/1.52 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(40px,6.6vw,76px);margin:9px 0 12px}
+h2{font-size:clamp(29px,4.6vw,42px);margin:10px 0 18px}
+h3{font-size:1.16em;line-height:1.32;letter-spacing:-.018em}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:3px solid #d39100;outline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+main{max-width:1060px;margin:32px auto;padding:0 18px}
+article{background:white;margin-bottom:26px;padding:44px 6% 30px;box-shadow:0 8px 26px #1f344611}
+.hero{background:#102942;color:white;margin:-44px -6.82% 36px;position:relative;overflow:hidden;padding:30px 6% 42px}
+.hero svg{height:77%;width:48%;position:absolute;bottom:0;right:0;color:var(--bright);pointer-events:none}
+.hero .label{color:var(--bright)}
+.hero .intro{max-width:74%;position:relative;margin-top:42px}
+.hero p{color:#e3eff7;font-size:1.03em}
+.rail,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}
+.rail{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:30px;color:var(--muted)}
+.hero .rail{border-color:#ffffff40;color:white}
+.label,.rail,footer,.index,.cell-label{font:600 .75em/1.4 var(--mono);text-transform:uppercase;letter-spacing:.095em}
+.label,.cell-label{color:var(--accent)}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{display:inline-block;flex:none;width:6px;height:20px;transform:skew(-20deg);background:var(--bright);box-shadow:9px 0 0 #a5bfd5,18px 0 0 white;margin:0 20px 0 4px}
+.rail span:last-child,footer span:last-child{text-align:right}
+.lead{font-size:1.09em;line-height:1.55;max-width:80ch;color:var(--muted)}
+sup{white-space:nowrap;font:600 .72em/0 var(--mono);vertical-align:super}
+sup a{text-decoration:none;margin-left:3px}
+sup a:hover{text-decoration:underline}
+.sub{margin:34px 0 14px;font-size:1.37em}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:.95em}
+th,td{padding:17px 15px;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{border-top:2px solid var(--ink);color:var(--muted);font-size:.86em;padding-top:11px;padding-bottom:11px}
+th:first-child{width:21%;padding-left:9px}
+th:nth-child(2){width:39%}
+tbody th{font-size:1.06em}
+tbody tr:first-child{background:var(--light)}
+tbody tr:first-child th{color:var(--accent)}
+.cell-label{display:none}
+.note, .method{color:var(--muted);margin-top:17px;font-size:.89em}
+.note b,.method b{color:var(--ink)}
+footer{margin-top:32px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;font-size:.69em}
+.profiles{margin:22px 0 30px}
+.profile{display:grid;grid-template-columns:1.04fr 1fr 1fr;gap:24px;border-top:1px solid var(--line);padding:22px 0;font-size:.95em}
+.profile:first-child{border-top:2px solid var(--ink)}
+.profile:last-child{border-bottom:1px solid var(--line)}
+.profile h3,.profile .label,.strategy .label,.metric .label{margin-bottom:7px;display:block}
+.profile h3{color:var(--accent)}
+.profile .message,.test p{color:var(--muted)}
+.strategy{display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:.96em}
+.hypothesis{grid-column:1/-1;padding:22px 24px;background:var(--light);border-left:3px solid var(--accent)}
+.tests{padding:0;list-style:none;margin:22px 0 32px;border-top:2px solid var(--ink)}
+.test{display:grid;grid-template-columns:48px 1.8fr 1fr;gap:20px;align-items:start;padding:24px 0;border-bottom:1px solid var(--line)}
+.index{font:normal 2em/1 var(--serif);letter-spacing:-.05em;color:var(--accent)}
+.test p{font-size:.93em;margin-top:7px}
+.metric{font-size:.93em;border-left:2px solid var(--line);padding-left:18px}
+.sources{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px;list-style:none;padding:0}
+.sources li{padding:11px 0;display:flex;gap:12px;align-items:baseline;font-size:.92em}
+.sources small{display:block;color:var(--muted);font-size:.87em;margin-top:3px}
+.sources b{font:600 .85em var(--mono);color:var(--accent)}
+.sources a{font-weight:600}
+.method{padding-top:16px;border-top:1px solid var(--line)}
+.method ul{margin:6px 0;padding-left:1.2em}
+@media screen and (max-width:740px){
+  main{margin:0;padding:0}
+  article{margin:0 0 10px;padding:26px 5%}
+  .hero{margin:-26px -5.55% 28px;padding:22px 5% 30px}
+  .hero .intro{max-width:100%;margin-top:32px}
+  .hero svg{opacity:.32;width:72%}
+  .hero p{max-width:84%}
+  .rail,footer{font-size:10px;letter-spacing:.045em}
+  .mark{transform:scale(.8) skew(-20deg);margin-right:14px}
+  .lead{font-size:1em}
+  table,tbody,tr,tbody th,td{display:block;width:100%}
+  thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  tr{border-top:1px solid var(--line);padding:18px 12px}
+  tbody th:first-child,td{padding:0;border:none;width:100%}
+  tbody th{font-size:1.25em}
+  .cell-label{display:block;margin:14px 0 5px}
+  .profile,.strategy,.sources{grid-template-columns:1fr;gap:16px}
+  .sources{gap:0}
+  .test{grid-template-columns:32px 1fr;gap:14px}
+  .metric{grid-column:2;padding-left:12px}
+  .hypothesis{padding:16px}
+  .index{font-size:1.6em}
+}
+@page{size:A4;margin:14mm 15mm}
+@media print{
+  body{font-size:10pt;background:white;line-height:1.42;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  main{max-width:none;margin:0;padding:0}
+  article{margin:0;padding:0;box-shadow:none}
+  article+article{break-before:page}
+  .hero{margin:0 0 7mm;padding:6mm 7mm 8mm}
+  .hero .intro{margin-top:8mm}
+  h1{font-size:39pt}
+  h2{font-size:23pt;margin:2mm 0 4mm}
+  .rail{padding-bottom:3mm;margin-bottom:6mm}
+  .sub{margin:6mm 0 3mm}
+  th,td{padding:3.5mm 3mm}
+  .profiles,.tests{margin:5mm 0 6mm}
+  .profile,.test{padding:4.5mm 0;gap:4mm}
+  .test{grid-template-columns:9mm 1.8fr 1fr}
+  .strategy{gap:4mm}
+  .hypothesis{padding:4mm}
+  .sources li{padding:2mm 0}
+  .method,.note{margin-top:3mm}
+  footer{margin-top:6mm;padding-top:3mm}
+  tr,.test,.profile,.strategy>div,.sources li,.method,.hero,footer{break-inside:avoid}
+  h2,h3,.rail,.label{break-after:avoid}
+}
+</style>
+</head>
+<body class="teal">
+<main>
+<article aria-labelledby="title">
+<header class="hero">
+<svg viewBox="0 0 460 280" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+<path opacity="0.15" d="M0 320 C155 310 165 33 282 111 S412 135 480 43"/>
+<path opacity="0.175" d="M0 318 C155 302 165 43 282 115 S412 129 480 39"/>
+<path opacity="0.2" d="M0 316 C155 294 165 53 282 119 S412 123 480 35"/>
+<path opacity="0.225" d="M0 314 C155 286 165 63 282 123 S412 117 480 31"/>
+<path opacity="0.25" d="M0 312 C155 278 165 73 282 127 S412 111 480 27"/>
+<path opacity="0.275" d="M0 310 C155 270 165 83 282 131 S412 105 480 23"/>
+<path opacity="0.3" d="M0 308 C155 262 165 93 282 135 S412 99 480 19"/>
+<path opacity="0.325" d="M0 306 C155 254 165 103 282 139 S412 93 480 15"/>
+<path opacity="0.35" d="M0 304 C155 246 165 113 282 143 S412 87 480 11"/>
+<path opacity="0.375" d="M0 302 C155 238 165 123 282 147 S412 81 480 7"/>
+<path opacity="0.4" d="M0 300 C155 230 165 133 282 151 S412 75 480 3"/>
+<path opacity="0.425" d="M0 298 C155 222 165 143 282 155 S412 69 480 -1"/>
+<path opacity="0.45" d="M0 296 C155 214 165 153 282 159 S412 63 480 -5"/>
+<path opacity="0.475" d="M0 294 C155 206 165 163 282 163 S412 57 480 -9"/>
+<path opacity="0.5" d="M0 292 C155 198 165 173 282 167 S412 51 480 -13"/>
+<path opacity="0.525" d="M0 290 C155 190 165 183 282 171 S412 45 480 -17"/>
+<path opacity="0.55" d="M0 288 C155 182 165 193 282 175 S412 39 480 -21"/>
+<path opacity="0.575" d="M0 286 C155 174 165 203 282 179 S412 33 480 -25"/>
+<path opacity="0.6" d="M0 284 C155 166 165 213 282 183 S412 27 480 -29"/>
+<path opacity="0.625" d="M0 282 C155 158 165 223 282 187 S412 21 480 -33"/>
+<path opacity="0.65" d="M0 280 C155 150 165 233 282 191 S412 15 480 -37"/>
+<path opacity="0.675" d="M0 278 C155 142 165 243 282 195 S412 9 480 -41"/>
+<path opacity="0.7" d="M0 276 C155 134 165 253 282 199 S412 3 480 -45"/>
+<path opacity="0.725" d="M0 274 C155 126 165 263 282 203 S412 -3 480 -49"/>
+<path opacity="0.75" d="M0 272 C155 118 165 273 282 207 S412 -9 480 -53"/>
+<path opacity="0.775" d="M0 270 C155 110 165 283 282 211 S412 -15 480 -57"/>
+<path opacity="0.8" d="M0 268 C155 102 165 293 282 215 S412 -21 480 -61"/>
+<path opacity="0.825" d="M0 266 C155 94 165 303 282 219 S412 -27 480 -65"/>
+</svg>
+<div class="rail"><span class="brand"><i class="mark" aria-hidden="true"></i>Competitive intelligence</span><span>16 December 2026</span></div>
+<div class="intro"><div class="label">Web analytics</div>
+<h1 id="title">Plausible</h1>
+<p>Compared with Simple Analytics and Fathom Analytics</p></div>
+</header>
+<div class="label">Executive summary</div>
+<h2>Show buyers how to switch from Google Analytics before changing prices.</h2>
+<p class="lead">Simple Analytics lets teams compare traffic with Google Analytics 4 (GA4). Fathom offers to import GA4 history. Plausible could show buyers how to explain a difference between two traffic counts.<sup><a href="https://www.simpleanalytics.com/" rel="noreferrer" title="Simple Analytics · https://www.simpleanalytics.com/" aria-label="Source 2 from Simple Analytics">[2]</a><a href="https://usefathom.com/" rel="noreferrer" title="Fathom Analytics · https://usefathom.com/" aria-label="Source 4 from Fathom Analytics">[4]</a></sup></p>
+<h3 class="sub">What each vendor offers</h3>
+<table aria-label="Product and pricing comparison">
+<thead><tr><th scope="col">Company</th><th scope="col">Product and features</th><th scope="col">Pricing and packaging</th></tr></thead>
+<tbody>
+<tr><th scope="row">Plausible</th><td><span class="cell-label">Product and features</span>An open-source, cookieless dashboard brings referrals, page visits and conversions into one view.<sup><a href="https://plausible.io/" rel="noreferrer" title="Plausible · https://plausible.io/" aria-label="Source 1 from Plausible">[1]</a></sup></td><td><span class="cell-label">Pricing and packaging</span>Offers a trial and plans based on pageviews. The source mixes billing periods, so a monthly rate is unclear.<sup><a href="https://plausible.io/" rel="noreferrer" title="Plausible · https://plausible.io/" aria-label="Source 1 from Plausible">[1]</a></sup></td></tr>
+<tr><th scope="row">Simple Analytics</th><td><span class="cell-label">Product and features</span>Runs alongside GA4 and can feed existing dashboards or data warehouses.<sup><a href="https://www.simpleanalytics.com/" rel="noreferrer" title="Simple Analytics · https://www.simpleanalytics.com/" aria-label="Source 2 from Simple Analytics">[2]</a></sup></td><td><span class="cell-label">Pricing and packaging</span>The Hobby plan covers one user, five sites and one month of history. The paid example lacks a confirmed traffic volume.<sup><a href="https://www.simpleanalytics.com/pricing" rel="noreferrer" title="Simple Analytics · https://www.simpleanalytics.com/pricing" aria-label="Source 3 from Simple Analytics">[3]</a></sup></td></tr>
+<tr><th scope="row">Fathom Analytics</th><td><span class="cell-label">Product and features</span>Combines cookieless analytics, GA4 history imports and shared access for teams.<sup><a href="https://usefathom.com/" rel="noreferrer" title="Fathom Analytics · https://usefathom.com/" aria-label="Source 4 from Fathom Analytics">[4]</a></sup></td><td><span class="cell-label">Pricing and packaging</span>Starts at $15 per month for 100,000 pageviews and 50 sites, with unlimited team members.<sup><a href="https://usefathom.com/pricing" rel="noreferrer" title="Fathom Analytics · https://usefathom.com/pricing" aria-label="Source 5 from Fathom Analytics">[5]</a></sup></td></tr>
+</tbody></table>
+<p class="note"><b>Pricing limits.</b> A trial, a limited plan and a starting rate cover different needs. Match pageviews, site count, history and team access before comparing costs.</p>
+<footer><span>Plausible · Web analytics</span><span>Section 01 / 03</span></footer>
+
+</article>
+<article aria-labelledby="positioning">
+<header class="rail"><span>Plausible · Competitive positioning</span><span>16 December 2026</span></header>
+
+<div class="label">Buyer perspective</div>
+<h2 id="positioning">Where the offers differ</h2>
+<p class="lead">Each profile pairs the vendor’s sales message with a likely buyer and a trade-off to explore in customer interviews.</p>
+<div class="profiles">
+<section class="profile">
+<div><h3>Plausible</h3><p class="message">The homepage puts a simple dashboard and cookieless tracking at the centre of its pitch.<sup><a href="https://plausible.io/" rel="noreferrer" title="Plausible · https://plausible.io/" aria-label="Source 1 from Plausible">[1]</a></sup></p></div>
+<div><span class="label">Likely fit</span>Small product or publishing teams that need a quick daily view of traffic and conversions.<sup><a href="https://plausible.io/" rel="noreferrer" title="Plausible · https://plausible.io/" aria-label="Source 1 from Plausible">[1]</a></sup></div>
+<div><span class="label">Strength &amp; trade-off</span>A single view can simplify routine checks. Buyers with existing reports may still need a migration example.<sup><a href="https://plausible.io/" rel="noreferrer" title="Plausible · https://plausible.io/" aria-label="Source 1 from Plausible">[1]</a></sup></div>
+</section>
+<section class="profile">
+<div><h3>Simple Analytics</h3><p class="message">A side-by-side comparison with GA4 gives buyers a way to evaluate the product.<sup><a href="https://www.simpleanalytics.com/" rel="noreferrer" title="Simple Analytics · https://www.simpleanalytics.com/" aria-label="Source 2 from Simple Analytics">[2]</a></sup></p></div>
+<div><span class="label">Likely fit</span>Analysts who need to explain traffic differences while keeping current reports running.<sup><a href="https://www.simpleanalytics.com/" rel="noreferrer" title="Simple Analytics · https://www.simpleanalytics.com/" aria-label="Source 2 from Simple Analytics">[2]</a></sup></div>
+<div><span class="label">Strength &amp; trade-off</span>Parallel tracking makes discrepancies visible. Maintaining two systems during a trial takes extra work.<sup><a href="https://www.simpleanalytics.com/" rel="noreferrer" title="Simple Analytics · https://www.simpleanalytics.com/" aria-label="Source 2 from Simple Analytics">[2]</a></sup></div>
+</section>
+<section class="profile">
+<div><h3>Fathom Analytics</h3><p class="message">Fathom emphasises carrying over historical data and inviting colleagues.<sup><a href="https://usefathom.com/" rel="noreferrer" title="Fathom Analytics · https://usefathom.com/" aria-label="Source 4 from Fathom Analytics">[4]</a><a href="https://usefathom.com/pricing" rel="noreferrer" title="Fathom Analytics · https://usefathom.com/pricing" aria-label="Source 5 from Fathom Analytics">[5]</a></sup></p></div>
+<div><span class="label">Likely fit</span>Agencies and multi-site teams that regularly share reports with colleagues.<sup><a href="https://usefathom.com/" rel="noreferrer" title="Fathom Analytics · https://usefathom.com/" aria-label="Source 4 from Fathom Analytics">[4]</a><a href="https://usefathom.com/pricing" rel="noreferrer" title="Fathom Analytics · https://usefathom.com/pricing" aria-label="Source 5 from Fathom Analytics">[5]</a></sup></div>
+<div><span class="label">Strength &amp; trade-off</span>Adding colleagues need not increase seat costs. Teams with more traffic should confirm the next pageview allowance.<sup><a href="https://usefathom.com/pricing" rel="noreferrer" title="Fathom Analytics · https://usefathom.com/pricing" aria-label="Source 5 from Fathom Analytics">[5]</a></sup></div>
+</section>
+</div>
+<h3 class="sub">Implications for Plausible</h3>
+<div class="strategy">
+<div><span class="label">Opportunity</span>Show how to reconcile a sample traffic discrepancy. A worked example could help a buyer decide whether Plausible fits their reporting routine.<sup><a href="https://plausible.io/" rel="noreferrer" title="Plausible · https://plausible.io/" aria-label="Source 1 from Plausible">[1]</a><a href="https://www.simpleanalytics.com/" rel="noreferrer" title="Simple Analytics · https://www.simpleanalytics.com/" aria-label="Source 2 from Simple Analytics">[2]</a></sup></div>
+<div><span class="label">Competitive risk</span>An agency concerned about historical continuity or access costs may find Fathom’s import and team terms easier to evaluate.<sup><a href="https://usefathom.com/" rel="noreferrer" title="Fathom Analytics · https://usefathom.com/" aria-label="Source 4 from Fathom Analytics">[4]</a><a href="https://usefathom.com/pricing" rel="noreferrer" title="Fathom Analytics · https://usefathom.com/pricing" aria-label="Source 5 from Fathom Analytics">[5]</a></sup></div>
+<div class="hypothesis"><span class="label">Market hypothesis</span>Some teams may want both a simple daily dashboard and a way to check the numbers against existing reports. Ask recent trial users about the last discrepancy they investigated and whether it delayed a purchase.<sup><a href="https://plausible.io/" rel="noreferrer" title="Plausible · https://plausible.io/" aria-label="Source 1 from Plausible">[1]</a><a href="https://www.simpleanalytics.com/" rel="noreferrer" title="Simple Analytics · https://www.simpleanalytics.com/" aria-label="Source 2 from Simple Analytics">[2]</a><a href="https://usefathom.com/" rel="noreferrer" title="Fathom Analytics · https://usefathom.com/" aria-label="Source 4 from Fathom Analytics">[4]</a></sup></div>
+</div>
+<footer><span>Plausible · Web analytics</span><span>Section 02 / 03</span></footer>
+
+</article>
+<article aria-labelledby="actions">
+<header class="rail"><span>Plausible · Recommendations</span><span>16 December 2026</span></header>
+
+<div class="label">Priorities for Plausible</div>
+<h2 id="actions">Three experiments, in order</h2>
+<ol class="tests">
+<li class="test"><span class="index" aria-hidden="true">01</span>
+<div><h3>Test a GA4 comparison page with prospective switchers.</h3><p>Show how to investigate two different traffic counts. Simple Analytics already invites buyers to make that comparison.<sup><a href="https://www.simpleanalytics.com/" rel="noreferrer" title="Simple Analytics · https://www.simpleanalytics.com/" aria-label="Source 2 from Simple Analytics">[2]</a></sup></p></div>
+<div class="metric"><span class="label">What to measure</span>Trial signups per eligible visitor versus the current page.</div></li>
+<li class="test"><span class="index" aria-hidden="true">02</span>
+<div><h3>Show agencies two bills at the same traffic volume.</h3><p>Vary the team size using actual plan terms. Fathom’s unlimited team access gives agencies a reason to ask about seat costs.<sup><a href="https://usefathom.com/pricing" rel="noreferrer" title="Fathom Analytics · https://usefathom.com/pricing" aria-label="Source 5 from Fathom Analytics">[5]</a></sup></p></div>
+<div class="metric"><span class="label">What to measure</span>Share of agency trials that invite a colleague and then convert.</div></li>
+<li class="test"><span class="index" aria-hidden="true">03</span>
+<div><h3>Publish a short guide to exporting a first report.</h3><p>Demonstrate a supported export into an existing dashboard. Simple Analytics highlights continuity with reporting tools.<sup><a href="https://www.simpleanalytics.com/" rel="noreferrer" title="Simple Analytics · https://www.simpleanalytics.com/" aria-label="Source 2 from Simple Analytics">[2]</a></sup></p></div>
+<div class="metric"><span class="label">What to measure</span>Share of guide readers who complete their first export.</div></li>
+</ol>
+<h3 class="sub">Sources and scope</h3>
+<ol class="sources">
+<li><b>[1]</b><div><a href="https://plausible.io/" rel="noreferrer">Plausible · Product ↗</a><small>plausible.io/ · 16 Dec 2026</small></div></li>
+<li><b>[2]</b><div><a href="https://www.simpleanalytics.com/" rel="noreferrer">Simple Analytics · Product ↗</a><small>www.simpleanalytics.com/ · 16 Dec 2026</small></div></li>
+<li><b>[3]</b><div><a href="https://www.simpleanalytics.com/pricing" rel="noreferrer">Simple Analytics · Pricing ↗</a><small>www.simpleanalytics.com/pricing · 16 Dec 2026</small></div></li>
+<li><b>[4]</b><div><a href="https://usefathom.com/" rel="noreferrer">Fathom Analytics · Product ↗</a><small>usefathom.com/ · 16 Dec 2026</small></div></li>
+<li><b>[5]</b><div><a href="https://usefathom.com/pricing" rel="noreferrer">Fathom Analytics · Pricing ↗</a><small>usefathom.com/pricing · 16 Dec 2026</small></div></li>
+</ol>
+<div class="method"><b>Reviewed Gemini analysis.</b> This comparison uses 5 public vendor pages. Vendor claims have not been independently tested. The sources cannot establish sales, adoption or the effect of any proposed experiment.
+</div>
+<footer><span>Plausible · Web analytics</span><span>Section 03 / 03</span></footer>
+
+</article>
+</main>
+</body>
+</html>

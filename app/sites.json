@@ -1,0 +1,8 @@
+{
+  "plausible.io": {"name":"Plausible","pages":{"overview_pricing":"/"}},
+  "www.simpleanalytics.com": {"name":"Simple Analytics","pages":{"overview":"/","pricing":"/pricing"}},
+  "usefathom.com": {"name":"Fathom Analytics","pages":{"overview":"/","pricing":"/pricing"}},
+  "uptimerobot.com": {"name":"UptimeRobot","pages":{"overview":"/","pricing":"/pricing/"}},
+  "betterstack.com": {"name":"Better Stack","pages":{"overview":"/uptime","monitoring_pricing":"/pricing"}},
+  "www.statuscake.com": {"name":"StatusCake","pages":{"overview":"/","pricing":"/pricing/"}}
+}

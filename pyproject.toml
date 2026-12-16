@@ -1,0 +1,34 @@
+[project]
+name = "competitive-intelligence"
+version = "0.1.0"
+description = "Customer-specific competitive analysis and Gmail report delivery"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.32,<1",
+    "sqlalchemy>=2.0,<2.1",
+    "alembic>=1.14,<2",
+    "cryptography>=44",
+    "google-auth[requests]>=2.38,<3",
+    "httpx>=0.28,<1",
+    "jinja2>=3.1.6,<4",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "C4"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends"]

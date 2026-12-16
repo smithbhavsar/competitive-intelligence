@@ -1,0 +1,52 @@
+{% set color = '#244fab' if theme == 'blue' else '#00685c' %}
+{% set tint = '#eff4ff' if theme == 'blue' else '#e9f6f2' %}
+{% set label = 'font:700 12px/1.4 Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:' ~ color %}
+{% set heading = 'font:normal 26px/1.2 Georgia,serif;color:#102942;margin:25px 0 10px' %}
+{% macro point(c) -%}
+{{ c.text or 'Insufficient evidence for a conclusion.' }}{% for ref in c.refs %} <a href="{{ sources[ref].url }}" style="font-size:12px;color:{{ color }};text-decoration:none">[{{ ref[1:] }}]</a>{% endfor %}
+{%- endmacro %}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="background:#edf2f5;margin:0;padding:0">
+<div style="margin:0 auto;max-width:660px;background:#ffffff;color:#193549;font:15px/1.55 Arial,sans-serif">
+<div style="padding:28px 6%;background:#102942;color:white;border-top:5px solid {{ color }}">
+<div style="font:bold 12px/1.5 Arial,sans-serif;letter-spacing:1.2px;color:#b3e6e9;text-transform:uppercase">Competitive intelligence · {{ date }}</div>
+<h1 style="font:normal 38px/1.12 Georgia,serif;margin:18px 0 10px">{{ company }}</h1>
+<div>{{ sector }} · Compared with {{ profiles[1].company }} and {{ profiles[2].company }}</div>
+</div>
+<div style="padding:26px 6%">
+<div style="{{ label }}">Executive summary{% if not reviewed %} · Draft{% endif %}</div>
+<h2 style="font:normal 26px/1.2 Georgia,serif;margin:10px 0 12px">{{ point(decision) }}</h2>
+{% if comparison.text %}<p>{{ point(comparison) }}</p>{% endif %}
+<h2 style="{{ heading }}">How the offers compare</h2>
+{% for p in profiles %}
+<div style="padding:16px 0;border-top:1px solid #d3dfe6">
+<h3 style="margin:0 0 6px;font:700 18px/1.4 Arial,sans-serif;color:{{ color }}">{{ p.company }}</h3>
+<p style="margin:0 0 6px">{{ point(p.product) }}</p>
+<p style="margin:0 0 6px"><b>Plans.</b> {{ point(p.packaging) }}</p>
+{% if p.message.text %}<p style="margin:0 0 6px"><b>Positioning.</b> {{ point(p.message) }}</p>{% endif %}
+{% if p.audience.text or p.strength.text or p.tradeoff.text %}
+<p style="margin:0;color:#465b70"><b>Buyer perspective.</b> {% for c in [p.audience,p.strength,p.tradeoff] if c.text %}{{ point(c) }} {% endfor %}</p>
+{% endif %}
+</div>
+{% endfor %}
+<div style="background:{{ tint }};padding:15px;font-size:14px"><b>Pricing limits.</b> {{ price_note }}</div>
+<h2 style="{{ heading }}">Implications for {{ company }}</h2>
+{% for title, c in [('Opportunity',opportunity),('Competitive risk',threat),('Market hypothesis',hypothesis)] %}
+<p><b>{{ title }}.</b> {{ point(c) }}</p>
+{% endfor %}
+<h2 style="{{ heading }}">Three experiments, in order</h2>
+{% for item in actions %}
+<div style="border-top:1px solid #d3dfe6;padding:14px 0">
+<h3 style="font:bold 16px/1.4 Arial,sans-serif;margin:0">{{ loop.index }}. {{ item.action }}</h3>
+{% if item.rationale.text %}<p style="margin:6px 0">{{ point(item.rationale) }}</p>{% endif %}
+<p style="margin:8px 0 0;color:{{ color }}"><b>Measure</b> · {{ item.metric }}</p>
+</div>
+{% endfor %}
+<h2 style="{{ heading }}">Sources and scope</h2>
+{% for ref,s in sources.items() %}
+<p style="margin:6px 0;font-size:13px;overflow-wrap:anywhere">[{{ ref[1:] }}] {{ s.company }} · {{ s.date }}<br><a href="{{ s.url }}" style="color:{{ color }}">{{ s.url }}</a></p>
+{% endfor %}
+<div style="border-top:1px solid #d3dfe6;padding-top:14px;margin-top:18px;font-size:13px;color:#465b70">{{ 'Reviewed Gemini analysis' if reviewed else 'Gemini analysis draft' }} based on public vendor pages. Vendor claims have not been independently tested. Buyer profiles, risks and experiments are interpretations. {% if withheld %}{{ withheld }} flagged passages were withheld for review.{% endif %}
+{% if not reviewed %}{% for note in limitations %}<p>{{ note }}</p>{% endfor %}{% endif %}</div>
+</div></div></body></html>

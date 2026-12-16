@@ -1,0 +1,319 @@
+{
+  "id": "PublicResearch01",
+  "name": "Competitive Intelligence · Public research",
+  "active": false,
+  "nodes": [
+    {
+      "id": "1b2ee1c3-4bd6-55e7-bd46-c257f9b25f21",
+      "name": "Receive research job",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "competitive-research",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {
+          "responseCode": {
+            "values": {
+              "responseCode": 202
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LocalInboundKey1",
+          "name": "FastAPI to n8n"
+        }
+      },
+      "webhookId": "cde5b2b8-a75e-46e4-8727-a55a9ea206e9"
+    },
+    {
+      "id": "1a0f352d-4f7e-53ec-99ea-f08541a32d23",
+      "name": "Claim run and check access",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://127.0.0.1:8000/internal/runs/{{ $json.body.run_id.match(/^[a-f0-9-]{36}$/)[0] }}/start",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LocalCallbackKey",
+          "name": "n8n to FastAPI"
+        }
+      }
+    },
+    {
+      "id": "bdffd8c6-7330-5752-aa9f-0af18a347248",
+      "name": "Split approved pages",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "fieldToSplitOut": "pages",
+        "options": {}
+      }
+    },
+    {
+      "id": "65711fbf-ca31-5b56-9a07-c07a3b56af52",
+      "name": "Fetch public pages",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "CompetitiveResearchDemo/1.0"
+            },
+            {
+              "name": "Accept",
+              "value": "text/html,application/xhtml+xml"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 13000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "fullResponse": true,
+              "neverError": true,
+              "outputPropertyName": "data"
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1200
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "0c6209d3-566c-56ea-b7f1-4a494e2b5aa8",
+      "name": "Check HTTP responses",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const approved = $('Split approved pages').all();\nreturn $input.all().map((item, i) => {\n  const target = approved[i].json;\n  const {statusCode: http_status, data, headers} = item.json;\n  let status = 'ok';\n  if (!http_status) status = 'network_error';\n  else if (http_status >= 300 && http_status < 400) status = 'redirect';\n  else if ([401,403,429,451].includes(http_status)) status = 'access_denied';\n  else if (http_status !== 200) status = 'http_error';\n  else if (!/text\\/html|application\\/xhtml/i.test(headers?.['content-type'] || '') || typeof data !== 'string') status = 'not_html';\n  else if (data.length > 3500000) status = 'too_large';\n  return {json: {source_id:target.source_id,url:target.url,http_status:http_status||null,status,\n    data:status === 'ok' ? data : '<html><body></body></html>'}, pairedItem:{item:i}};\n});",
+        "mode": "runOnceForAllItems"
+      }
+    },
+    {
+      "id": "fbf37e56-6194-57b7-bf08-bd7f905350db",
+      "name": "Extract visible text",
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.3,
+      "position": [
+        1300,
+        0
+      ],
+      "parameters": {
+        "operation": "extractHtmlContent",
+        "sourceData": "json",
+        "dataPropertyName": "data",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "title",
+              "cssSelector": "title",
+              "returnValue": "text"
+            },
+            {
+              "key": "overview",
+              "cssSelector": "meta[name=\"description\"]",
+              "returnValue": "attribute",
+              "attribute": "content"
+            },
+            {
+              "key": "copy",
+              "cssSelector": "body",
+              "returnValue": "text",
+              "skipSelectors": "nav, footer, script, style, noscript, svg, iframe, form, img, button, input, dialog, [role=navigation], [role=dialog], .cookie-banner"
+            }
+          ]
+        },
+        "options": {
+          "trimValues": true,
+          "cleanUpText": false
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "aa294535-2d9d-5aef-98cf-3a9359fa319f",
+      "name": "Select evidence by source",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const checked = $('Check HTTP responses').all();\nconst approved = $('Split approved pages').all();\nconst tidy = s => (s||'').replace(/\\[[^\\]]{0,500}\\]/g,' ').replace(/\\s+/g,' ').replace(/\\s+([.,;:!?])/g,'$1').trim();\nconst price = /(?:[$€£₹]\\s*\\d|\\d\\s*(?:USD|EUR|GBP)|free (?:plan|tier|forever))/i;\nconst feature = /analyt|integrat|track|dashboard|team|alert|privacy|cookies?|visitors?|monit|reports?|retention|traffic|incident|notification|conversion|gdpr|campaign|security|uptime|website|checks?|pageviews?|api\\b|heartbeats?|on-call/i;\nconst monitoring = /responder|heartbeats?|uptime|on.call|monitors?|status pages?|incident management/i;\nconst noise = /sign (up|in)|log ?in|accept cookies|all rights reserved|cookie policy|terms (of|and)|try (us|it) free|^start (a |your )?free|book (a )?demo|^https?:|@|%20|^for ai agents|^learn more|^get started|^read more|javascript (is )?required|[?&]utm_|send test alert|^skip to|^i (am|use|love|have)|^faq\\b/i;\nconst pages = $input.all().map(({json:src},i) => {\n  const {source_id,url,http_status,status} = checked[i].json;\n  const base = {source_id,url,http_status,status};\n  if (status !== 'ok') return base;\n  const title = tidy(src.title).slice(0,240);\n  const overview = tidy(src.overview).slice(0,500);\n  const blocks = [...new Set((src.copy||'').split(/\\n\\s*\\n|\\n(?=\\s*[*•])/)\n    .map(s=>tidy(s).replace(/^[*•]\\s*/,'')).filter(s=>s && !noise.test(s)))];\n  const isPricing = approved[i].json.purpose.includes('pricing');\n  const mixed = approved[i].json.purpose === 'monitoring_pricing';\n  const candidates = [], prices = new Set();\n  if (isPricing && price.test(overview)) prices.add(overview);\n  for (let j=0;j<blocks.length;j++){\n    const s=blocks[j];\n    if (/became a paying|P\\.S\\.|here.s what makes|I.ve been|founder at|Capterra|Video:|this website uses|\\bCEO\\b/i.test(s)) continue;\n    if (price.test(s)) {\n      if(!isPricing || s.length>260 || /[?]$|spend more|compared to/i.test(s)) continue;\n      const prev=blocks[j-1]||'', next=blocks[j+1]||'';\n      const before = prev.length<=110 && !price.test(prev) ? prev:'';\n      const after = next.length<125 && !price.test(next) && s.length<100 && !/^[A-Z ]{4,}$/.test(next) ? next:'';\n      const quote=[before,s,after].filter(Boolean).join(' · ').slice(0,480);\n      if (mixed && (!monitoring.test(s) || /kubernetes|per server|vulnerability monitoring|outbound data/i.test(quote))) continue;\n      if (/^(?:[$€£₹][0-9.,]+)$/.test(quote) || /\\d+\\/\\d+ ?\\/ mo|\\d+, add for|^feature comparison/i.test(quote)) continue;\n      if (quote.length>=3) prices.add(quote);\n    } else if (s.length>=24 && s.length<340 && feature.test(s) && !s.endsWith('?') && (!mixed || monitoring.test(s))) {\n      const score=(s.length>=55?2:0) + (/\\d|free|includes|support/i.test(s)?1:0) + (j<35?1:0) - (s===s.toUpperCase()?2:0);\n      candidates.push({s,score});\n    }\n  }\n  const features=candidates.sort((a,b)=>b.score-a.score).slice(0,12).map(c=>c.s);\n  const pricing=[...prices].slice(0,6);\n  if (/access denied|just a moment|captcha|request blocked/i.test(title)) return {...base,status:'access_denied'};\n  if (overview.length<=30 && !features.length && !pricing.length) return {...base,status:'no_text'};\n  return {...base,title,overview,features,pricing};\n});\nreturn [{json:{pages}}];",
+        "mode": "runOnceForAllItems"
+      }
+    },
+    {
+      "id": "c5de8645-250d-5207-a167-092d7e67fa58",
+      "name": "Save research to FastAPI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1820,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://127.0.0.1:8000/internal/runs/{{ $('Claim run and check access').first().json.run_id }}/result",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LocalCallbackKey",
+          "name": "n8n to FastAPI"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receive research job": {
+      "main": [
+        [
+          {
+            "node": "Claim run and check access",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim run and check access": {
+      "main": [
+        [
+          {
+            "node": "Split approved pages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split approved pages": {
+      "main": [
+        [
+          {
+            "node": "Fetch public pages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch public pages": {
+      "main": [
+        [
+          {
+            "node": "Check HTTP responses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check HTTP responses": {
+      "main": [
+        [
+          {
+            "node": "Extract visible text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract visible text": {
+      "main": [
+        [
+          {
+            "node": "Select evidence by source",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select evidence by source": {
+      "main": [
+        [
+          {
+            "node": "Save research to FastAPI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "pinData": {}
+}
