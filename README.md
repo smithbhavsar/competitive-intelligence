@@ -4,6 +4,16 @@ Compare a product with two competitors, check the sources and send the report fr
 
 [Sample reports](#sample-reports) · [Local test results](#local-test-results) · [Quick start](#run-without-external-accounts) · [Live setup](#live-setup) · [Implementation note](docs/implementation.md)
 
+## Watch the demo
+
+Can customer B send customer A’s report? Follow both reports from Gmail sign-in through research and delivery, then watch the API block a cross-account request.
+
+https://github.com/user-attachments/assets/1fe12064-4605-4d6f-bfa5-30af3abe3611
+
+[Open the video directly](https://github.com/user-attachments/assets/1fe12064-4605-4d6f-bfa5-30af3abe3611) · 56 seconds · English captions
+
+## How the workflow keeps customers separate
+
 ![Plausible and UptimeRobot share FastAPI, n8n and Gemini. After review, each report goes through its owner's Gmail account to the saved recipient.](docs/assets/customer-flow.svg)
 
 ## Sample reports
